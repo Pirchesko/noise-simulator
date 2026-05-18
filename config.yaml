@@ -1,0 +1,30 @@
+api:
+  endpoint: "http://109.202.1.153:8967/api/v1/sources/29a5973b-d58c-496a-a1ce-3531590b34f0/events/"
+  source_id: "29a5973b-d58c-496a-a1ce-3531590b34f0"
+  timeout_seconds: 10
+
+stations:
+  - id: "test_station_1"
+    gps_coords: "54.84327,83.089945"
+  - id: "test_station_2"
+    gps_coords: "54.851481,83.102481"
+  - id: "test_station_3"
+    gps_coords: "54.857924,83.111078"
+
+channels: ["CH0", "CH1", "CH2", "CH3", "CH4", "CH5"]
+
+generation:
+  min_interval_seconds: 22800   # минимальный интервал между событиями на станции
+  max_interval_seconds: 86400   # максимальный интервал между событиями
+  min_duration_seconds: 1
+  max_duration_seconds: 10
+  # Гиперболическое распределение: более короткие события вероятнее
+  duration_distribution: "hyperbolic"
+
+threshold_db: 13.0
+noise_range: [0.0, 15.0]  # диапазон генерируемых значений шума в dB
+
+logging:
+  file: "simulator.log"
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
